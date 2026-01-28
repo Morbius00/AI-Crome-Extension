@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { Trash2, Settings, X, Camera, Send, Eye, EyeOff } from 'lucide-react';
 import '../styles/input.css';
 
 interface Message {
@@ -10,12 +11,15 @@ interface Message {
 }
 
 const Popup: React.FC = () => {
+  const allowedModels = ['gemini-3-flash-preview', 'gemini-3-pro-preview', 'gemini-2.5-flash'] as const;
+
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [apiKey, setApiKey] = useState('');
   const [geminiModel, setGeminiModel] = useState('gemini-3-flash-preview');
   const [showSettings, setShowSettings] = useState(false);
+  const [showApiKey, setShowApiKey] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -33,7 +37,11 @@ const Popup: React.FC = () => {
     // Load API key and messages from storage
     chrome.storage.local.get(['apiKey', 'geminiModel', 'chatMessages', 'lastExtractedText'], (result) => {
       if (result.apiKey) setApiKey(result.apiKey);
-      if (result.geminiModel) setGeminiModel(result.geminiModel);
+      if (typeof result.geminiModel === 'string' && allowedModels.includes(result.geminiModel as any)) {
+        setGeminiModel(result.geminiModel);
+      } else {
+        setGeminiModel('gemini-3-flash-preview');
+      }
       if (result.chatMessages) setMessages(result.chatMessages);
       if (typeof result.lastExtractedText === 'string' && result.lastExtractedText.trim()) {
         setInput(result.lastExtractedText.trim());
@@ -217,7 +225,7 @@ const Popup: React.FC = () => {
 
   if (showSettings) {
     return (
-      <div className="w-96 h-[500px] bg-white p-6 border border-black rounded-lg">
+      <div className="w-[360px] h-[400px] bg-white p-4 border border-black overflow-hidden">
         <div className="flex justify-between items-center mb-6 pb-3 border-b border-gray-300">
           <h2 className="text-lg font-normal text-black">Settings</h2>
           <button
@@ -233,13 +241,23 @@ const Popup: React.FC = () => {
             <label className="block text-sm font-normal text-black mb-2">
               Google Gemini API Key
             </label>
-            <input
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="AIza..."
-              className="input-field"
-            />
+            <div className="relative">
+              <input
+                type={showApiKey ? "text" : "password"}
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                placeholder="AIza..."
+                className="input-field pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowApiKey(!showApiKey)}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-600 hover:text-gray-800 transition"
+                title={showApiKey ? "Hide API key" : "Show API key"}
+              >
+                {showApiKey ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
             <p className="text-xs text-gray-600 mt-2">
               Get your API key from{' '}
               <a
@@ -257,16 +275,17 @@ const Popup: React.FC = () => {
             <label className="block text-sm font-normal text-black mb-2">
               Model
             </label>
-            <input
-              type="text"
+            <select
               value={geminiModel}
               onChange={(e) => setGeminiModel(e.target.value)}
-              placeholder="gemini-2.0-flash"
               className="input-field"
-            />
-            <p className="text-xs text-gray-600 mt-2">
-              Example: <span className="text-black">gemini-2.0-flash</span> (set this to your Gemini 3 model name if your account has it).
-            </p>
+            >
+              {allowedModels.map((model) => (
+                <option key={model} value={model}>
+                  {model}
+                </option>
+              ))}
+            </select>
           </div>
           
           <button onClick={saveApiKey} className="btn-primary w-full">
@@ -278,32 +297,32 @@ const Popup: React.FC = () => {
   }
 
   return (
-    <div className="w-96 h-[500px] bg-white flex flex-col border border-black">
+    <div className="w-[360px] h-[400px] bg-white flex flex-col border border-black overflow-hidden">
       {/* Header */}
-      <div className="bg-black p-4 text-white border-b border-black">
+      <div className="bg-slate-500 p-2 text-white border-b border-black">
         <div className="flex justify-between items-center">
           <h1 className="text-base font-normal">AI Scanner</h1>
           <div className="flex gap-3 items-center">
             <button
               onClick={clearChat}
-              className="text-white hover:text-gray-400 transition text-sm"
+              className="text-white hover:text-gray-400 transition"
               title="Clear"
             >
-              Clear
+              <Trash2 size={18} />
             </button>
             <button
               onClick={() => setShowSettings(true)}
-              className="text-white hover:text-gray-400 transition text-sm"
+              className="text-white hover:text-gray-400 transition"
               title="Settings"
             >
-              Settings
+              <Settings size={18} />
             </button>
             <button
               onClick={() => window.close()}
-              className="text-white hover:text-gray-400 transition text-xl leading-none"
+              className="text-white hover:text-gray-400 transition"
               title="Close"
             >
-              ✕
+              <X size={20} />
             </button>
           </div>
         </div>
@@ -325,7 +344,7 @@ const Popup: React.FC = () => {
             <div
               className={`max-w-[90%] p-3 rounded-xl border ${
                 message.role === 'user'
-                  ? 'bg-black text-white border-black'
+                  ? 'bg-slate-200 text-black border-slate-400'
                   : 'bg-white text-black border-gray-300'
               }`}
             >
@@ -384,9 +403,9 @@ const Popup: React.FC = () => {
           <div className="flex justify-start">
             <div className="bg-white p-3 rounded border border-gray-300">
               <div className="flex space-x-2">
-                <div className="w-2 h-2 bg-black rounded-full animate-bounce" />
-                <div className="w-2 h-2 bg-black rounded-full animate-bounce delay-100" />
-                <div className="w-2 h-2 bg-black rounded-full animate-bounce delay-200" />
+                <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" />
+                <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce delay-100" />
+                <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce delay-200" />
               </div>
             </div>
           </div>
@@ -396,7 +415,7 @@ const Popup: React.FC = () => {
       </div>
 
       {/* Input Area */}
-      <div className="p-4 border-t border-gray-300 bg-white">
+      <div className="p-2 border-t border-gray-300 bg-white">
         <div className="flex gap-2">
           <textarea
             value={input}
@@ -407,25 +426,27 @@ const Popup: React.FC = () => {
                 sendMessage();
               }
             }}
-            placeholder="Type message... (Shift+Enter for new line)"
+            placeholder="Type your message here..."
             className="input-field flex-1 resize-none"
-            rows={2}
+            rows={1}
             disabled={isLoading}
           />
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-row gap-2 items-end">
             <button
               onClick={handleScanScreen}
-              className="bg-white hover:bg-gray-100 text-black font-normal py-1.5 px-3 rounded border border-black transition duration-200 text-sm whitespace-nowrap"
+              className="bg-white hover:bg-gray-100 text-black font-normal rounded border border-black transition duration-200 w-10 h-10 flex items-center justify-center"
               title="Scan Screen"
+              aria-label="Scan Screen"
             >
-              📸 Scan
+              <Camera size={16} />
             </button>
             <button
               onClick={sendMessage}
               disabled={isLoading || !input.trim()}
-              className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed py-1.5 px-3 text-sm"
+              className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed p-0 w-10 h-10 flex items-center justify-center"
+              aria-label="Send"
             >
-              Send
+              <Send size={16} />
             </button>
           </div>
         </div>
