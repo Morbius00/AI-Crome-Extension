@@ -1,0 +1,58 @@
+/* Content script styles */
+#ai-scanner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  cursor: crosshair;
+  /* Security: Prevent screen capture of overlay */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+#ai-scanner-selection {
+  position: absolute;
+  border: 3px solid #6366f1;
+  background: rgba(99, 102, 241, 0.2);
+  pointer-events: none;
+}
+
+.ai-scanner-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 1000000;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.ai-scanner-notification.success {
+  background: #10b981;
+  color: white;
+}
+
+.ai-scanner-notification.error {
+  background: #ef4444;
+  color: white;
+}

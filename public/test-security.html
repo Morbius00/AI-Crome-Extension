@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scanner - Security Test Page</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .test-section h2 {
+            color: #fff;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon {
+            font-size: 1.5em;
+        }
+        .instruction-list {
+            list-style: none;
+            padding: 0;
+        }
+        .instruction-list li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #4ade80;
+        }
+        .instruction-list li strong {
+            color: #4ade80;
+        }
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .shortcut-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .shortcut-card kbd {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            display: inline-block;
+            margin: 5px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-active {
+            background: #4ade80;
+            box-shadow: 0 0 10px #4ade80;
+        }
+        .alert-box {
+            background: rgba(251, 191, 36, 0.2);
+            border: 2px solid #fbbf24;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .alert-box h3 {
+            margin-top: 0;
+            color: #fbbf24;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .feature-card h3 {
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .check {
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 AI Scanner Security Test</h1>
+        <p class="subtitle">Test the anti-screen-capture protection features</p>
+
+        <div class="test-section">
+            <h2><span class="icon">🧪</span> Quick Tests</h2>
+            <ol class="instruction-list">
+                <li>
+                    <strong>Step 1:</strong> Click the extension icon to open the popup
+                </li>
+                <li>
+                    <strong>Step 2:</strong> Try any of the keyboard shortcuts below
+                </li>
+                <li>
+                    <strong>Step 3:</strong> Observe the popup disappear/hide
+                </li>
+                <li>
+                    <strong>Step 4:</strong> Start a screen share and open the popup
+                </li>
+                <li>
+                    <strong>Step 5:</strong> Check if the popup hides during the share
+                </li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="icon">⌨️</span> Protected Keyboard Shortcuts</h2>
+            <div class="shortcut-grid">
+                <div class="shortcut-card">
+                    <h3>Windows/Linux</h3>
+                    <kbd>PrintScreen</kbd>
+                    <p>Full screen capture</p>
+                </div>
+                <div class="shortcut-card">
+                    <h3>Windows Snip</h3>
+                    <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>
+                    <p>Snipping tool</p>
+                </div>
+                <div class="shortcut-card">
+                    <h3>macOS Full</h3>
+                    <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>3</kbd>
+                    <p>Full screen</p>
+                </div>
+                <div class="shortcut-card">
+                    <h3>macOS Selection</h3>
+                    <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>
+                    <p>Area selection</p>
+                </div>
+                <div class="shortcut-card">
+                    <h3>macOS Recording</h3>
+                    <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>5</kbd>
+                    <p>Screenshot panel</p>
+                </div>
+                <div class="shortcut-card">
+                    <h3>Dev Tools</h3>
+                    <kbd>F12</kbd> / <kbd>F11</kbd>
+                    <p>Developer console</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="icon">🛡️</span> Security Features Active</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>Screenshot Detection</h3>
+                    <p>Instantly hides when screenshot shortcuts are pressed</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>Window Blur Detection</h3>
+                    <p>Hides popup when window loses focus</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>Screen Share Monitor</h3>
+                    <p>Detects screen sharing activity</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>Scanner Auto-Close</h3>
+                    <p>Overlay closes on screenshot attempt</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>CSS Protection</h3>
+                    <p>User selection disabled</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="status-indicator status-active"></span>Real-time Monitoring</h3>
+                    <p>Checks every 500ms for threats</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2><span class="icon">📋</span> Test Scenarios</h2>
+            <div style="margin-top: 20px;">
+                <button onclick="alert('1. Open extension popup\n2. Press PrintScreen\n3. Check if popup disappeared for ~1 second')">
+                    Test 1: Screenshot Detection
+                </button>
+                <button onclick="alert('1. Start Zoom/Teams screen share\n2. Open extension popup\n3. Observe hiding behavior')">
+                    Test 2: Screen Sharing
+                </button>
+                <button onclick="alert('1. Open extension popup\n2. Click on scanner icon\n3. Try to screenshot the overlay\n4. Overlay should close')">
+                    Test 3: Scanner Protection
+                </button>
+                <button onclick="alert('1. Open popup\n2. Click outside popup window\n3. Check if content hides')">
+                    Test 4: Focus Loss
+                </button>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <h3>⚠️ Important Notes</h3>
+            <ul>
+                <li><span class="check">✓</span> Protection works best in controlled environments</li>
+                <li><span class="check">✓</span> Cannot prevent physical camera recordings</li>
+                <li><span class="check">✓</span> Some advanced tools may bypass detection</li>
+                <li><span class="check">✓</span> Browser extension APIs have inherent limitations</li>
+                <li><span class="check">✓</span> Multiple protection layers increase overall security</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; opacity: 0.8;">
+            <p>🔐 Confidential Project - Security Features v1.0.0</p>
+            <p>For detailed documentation, see SECURITY_FEATURES.md</p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive testing capabilities
+        console.log('%c🔒 AI Scanner Security Active', 'font-size: 20px; color: #4ade80; font-weight: bold');
+        console.log('Try opening the extension and pressing PrintScreen or other shortcuts');
+        
+        // Log keyboard events for debugging
+        document.addEventListener('keydown', (e) => {
+            const combo = [];
+            if (e.ctrlKey) combo.push('Ctrl');
+            if (e.shiftKey) combo.push('Shift');
+            if (e.metaKey) combo.push('Cmd');
+            if (e.altKey) combo.push('Alt');
+            combo.push(e.key);
+            
+            console.log(`Key pressed: ${combo.join(' + ')}`);
+            
+            if (e.key === 'PrintScreen' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'S') ||
+                (e.metaKey && e.shiftKey && ['3', '4', '5'].includes(e.key))) {
+                console.log('%c🚨 SCREENSHOT DETECTED! Extension should hide now.', 'font-size: 16px; color: #ef4444; font-weight: bold');
+            }
+        });
+
+        // Window blur detection demo
+        window.addEventListener('blur', () => {
+            console.log('%c👁️ Window lost focus - Extension hiding if open', 'color: #f59e0b');
+        });
+
+        window.addEventListener('focus', () => {
+            console.log('%c👁️ Window gained focus - Extension visible again', 'color: #10b981');
+        });
+    </script>
+</body>
+</html>
